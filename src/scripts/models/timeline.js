@@ -15,6 +15,9 @@ import {
   createZoomOutParams,
 } from './timeline-helpers.js';
 
+/** @constant {number} END_TOLERANCE_MS Tolerance for rounding differences when checking for the end. */
+const END_TOLERANCE_MS = 1;
+
 export default class Timeline {
   /**
    * @class
@@ -161,7 +164,7 @@ export default class Timeline {
    * Play timeline.
    */
   play() {
-    if (this.timeline.currentTime >= this.timeline.duration) {
+    if (this.timeline.duration - this.timeline.currentTime < END_TOLERANCE_MS) {
       return; // Would otherwise restart timeline
     }
 
