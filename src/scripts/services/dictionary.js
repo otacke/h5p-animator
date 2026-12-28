@@ -52,10 +52,7 @@ export default class Dictionary {
       }
     }
     else if (typeof translation === 'string') {
-      translation = Util.decodeHTML(translation);
-      const div = document.createElement('div');
-      div.innerHTML = translation;
-      translation = div.textContent || div.innerText || '';
+      translation = Util.toPlainText(translation);
     }
     else {
       // Invalid translation

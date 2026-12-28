@@ -59,7 +59,7 @@ export default class AnimatorMain {
       const description = document.createElement('div');
       description.classList.add('h5p-animator-description');
       description.classList.add('sr-only');
-      description.textContent = Util.purifyHTML(this.params.description);
+      description.textContent = Util.toPlainText(this.params.description);
       this.dom.append(description);
     }
 
